@@ -1,0 +1,32 @@
+{
+  "name": "mo-ai-studio",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "MO_TEST=1 node --test",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "build": "npm --prefix سایت run build",
+    "dev": "node --env-file-if-exists=.env server.mjs --dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moaistudioms/MO-AI-studio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/moaistudioms/MO-AI-studio/issues"
+  },
+  "homepage": "https://github.com/moaistudioms/MO-AI-studio#readme",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "redis": "^6.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

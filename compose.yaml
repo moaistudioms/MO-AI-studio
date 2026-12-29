@@ -1,0 +1,38 @@
+services:
+  app:
+    build: .
+    env_file: ${MO_ENV_FILE:-.env}
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4010
+      DATABASE_URL: postgres://studio:${POSTGRES_PASSWORD:?set_POSTGRES_PASSWORD}@db:5432/studio
+      REDIS_URL: redis://cache:6379
+    ports:
+      - "127.0.0.1:${MO_HOST_PORT:-4010}:4010"
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: studio
+      POSTGRES_USER: studio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set_POSTGRES_PASSWORD}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "studio"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+  cache:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+volumes:
+  postgres:
